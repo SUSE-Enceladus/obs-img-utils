@@ -173,3 +173,26 @@ class TestAPI:
         mock_download.assert_called_once_with('report')
         assert 'NetworkManager-libnm' in packages
         assert packages['NetworkManager-libnm'].arch == 'x86_64'
+
+    def test_target_directory_creation(self, tmp_path):
+        target_dir = tmp_path / 'nested' / 'target' / 'dir'
+        assert not target_dir.exists()
+        OBSImageUtil(
+            'https://provo-mirror.opensuse.org/repositories/',
+            'openSUSE-Leap-15.0',
+            arch='x86_64',
+            target_directory=str(target_dir),
+            profile='Azure'
+        )
+        assert target_dir.is_dir()
+
+    def test_import_without_distutils(self):
+        import importlib
+        import sys
+        import obs_img_utils.api
+
+        with patch.dict(
+            sys.modules,
+            {'distutils': None, 'distutils.dir_util': None}
+        ):
+            importlib.reload(obs_img_utils.api)
