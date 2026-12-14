@@ -18,4 +18,4 @@
 
 __author__ = """SUSE"""
 __email__ = 'public-cloud-dev@susecloud.net'
-__version__ = '1.13.0'
+__version__ = '1.14.0'
