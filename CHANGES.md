@@ -1,3 +1,8 @@
+v1.14.0 (2026-12-14)
+===================
+
+- Replace distutils.dir_util.mkpath with os.makedirs
+
 v1.13.0 (2026-10-15)
 ===================
 
