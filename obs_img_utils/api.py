@@ -25,7 +25,6 @@ import time
 import xmltodict
 
 from collections import namedtuple
-from distutils.dir_util import mkpath
 from urllib.error import ContentTooShortError, URLError
 
 from obs_img_utils.exceptions import (
@@ -172,7 +171,7 @@ class OBSImageUtil(object):
 
         self.remote = WebContent(self.download_url)
         self.report_callback = report_callback
-        mkpath(self.target_directory)
+        os.makedirs(self.target_directory, exist_ok=True)
 
     @retry((
             ContentTooShortError,
